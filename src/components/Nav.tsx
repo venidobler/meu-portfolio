@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getLenis } from "@/lib/lenis";
+import Logo from "@/components/Logo";
 
 const links = [
     { label: "Sobre", target: "#sobre" },
@@ -62,9 +63,11 @@ export default function Nav() {
 
                 <a href="#top"
                     onClick={(e) => scrollTo(e, 0)}
-                    className="font-display text-lg font-medium tracking-tight"
+                    className="text-fg transition-colors hover:text-accent"
                 >
-                    Venícius Dobler
+                    <Logo className="h-6 w-auto" />
+                    {/* o nome sai da tela mas continua sendo o nome acessível do link */}
+                    <span className="sr-only">Venícius Dobler</span>
                 </a>
                 <ul className="flex items-center gap-6 text-sm text-muted sm:gap-8">
                     {links.map((l) => (
