@@ -15,7 +15,7 @@ const display = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "Venícius Rocha Dobler — Portfólio",
+  title: "Venícius Rocha Dobler | Portfólio",
   description: "Engenheiro de Software · Desenvolvimento de sistemas",
 };
 
