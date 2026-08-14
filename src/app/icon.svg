@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Favicon PLACEHOLDER: o "V" do wordmark (public/brand/veni-logo.svg) sobre o
+  quadrado near-black. TODO: trocar pelo símbolo "V" definitivo quando ele existir.
+
+  Cores FIXAS de propósito (fundo #0a0a0c, glifo #f2f0ea): currentColor aqui
+  herdaria a cor do navegador e o glifo sumiria em tema claro.
+
+  Atenção: hífen duplo é proibido dentro de comentário XML. Não escreva os nomes
+  dos tokens CSS por extenso aqui: o navegador rejeita o arquivo inteiro e o
+  ícone some sem nenhum sinal de erro (o servidor continua devolvendo 200).
+
+  Sem mask nem filtro de propósito: é o que menos arrisca num rasterizador de
+  favicon, e o entalhe do canto não se lê a 16px de qualquer forma.
+-->
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" rx="14" fill="#0a0a0c"/>
+  <path fill="#f2f0ea" transform="translate(16.5 11.5) scale(0.0889)" d="M218.9 456H127.2C117.4 456 111.567 451.1 109.7 441.3L1.19999 22C-2.06668 11.2667 2.59999 5.90002 15.2 5.90002H81C90.3333 5.90002 95.9333 10.8 97.8 20.6L171.3 365H174.1L247.6 20.6C249.467 10.8 255.067 5.90002 264.4 5.90002H330.2C341.867 5.90002 346.533 11.2667 344.2 22L235.7 441.3C233.367 451.1 227.767 456 218.9 456Z"/>
+</svg>
