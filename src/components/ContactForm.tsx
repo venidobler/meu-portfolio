@@ -13,7 +13,9 @@ const DESTINO = "doblerveni@gmail.com";
  * Duas limitações que vêm junto com essa escolha:
  *
  *  - Quem usa webmail sem cliente configurado no sistema não vai a lugar nenhum
- *    ao enviar. Por isso a seção mantém o endereço visível como alternativa.
+ *    ao enviar, e hoje não há alternativa visível na página: o endereço direto
+ *    foi retirado da seção. Se isso virar problema, o caminho é uma Route
+ *    Handler enviando de verdade (Resend ou similar), não repor o link.
  *  - Mensagem muito longa pode estourar o limite de URL de alguns clientes.
  *
  * A validação é a nativa do HTML (required, type="email"): mensagem, foco e

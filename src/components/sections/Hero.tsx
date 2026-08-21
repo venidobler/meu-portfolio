@@ -1,13 +1,39 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
+import PainelIdentidade from "@/components/hero/PainelIdentidade";
 
 gsap.registerPlugin(useGSAP);
 
+// three + R3F ficam fora do bundle inicial, e o ssr: false evita rodar WebGL no
+// servidor.
+const HeroPyramid = dynamic(() => import("@/components/hero/HeroPyramid"), {
+    ssr: false,
+});
+
+/**
+ * Espelha o --color-accent do @theme em globals.css.
+ *
+ * Constante em vez de ler o getComputedStyle: a Hero é renderizada no servidor
+ * antes de hidratar, e lá não existe `document` para consultar.
+ */
+const ACCENT_PADRAO = "#ff5c35";
+
 export default function Hero() {
     const container = useRef<HTMLElement>(null);
+    const [cor, setCor] = useState(ACCENT_PADRAO);
+    const [brilho, setBrilho] = useState(0.7);
+
+    // Reescrever o token no <html> é o que faz a troca alcançar o site inteiro —
+    // o ponto de "Dobler.", as bolinhas dos kickers, o hover do footer, o foco
+    // dos campos do formulário. No Tailwind v4 as classes de acento são só
+    // var(--color-accent), então um style inline sobrescreve todas de uma vez.
+    useEffect(() => {
+        document.documentElement.style.setProperty("--color-accent", cor);
+    }, [cor]);
 
     useGSAP(
         () => {
@@ -23,9 +49,20 @@ export default function Hero() {
     );
 
     return (
-        <section ref={container} className="flex min-h-screen flex-col px-6 sm:px-10">
+        <section
+            ref={container}
+            className="relative flex min-h-screen flex-col overflow-hidden px-6 sm:px-10"
+        >
+            {/* Camada de fundo. z-0/z-10 em vez de z negativo porque a section não
+                cria contexto de empilhamento próprio — um -z-10 mandaria o canvas
+                para trás do fundo da página. */}
+            <HeroPyramid
+                color={cor}
+                rimIntensity={brilho}
+                className="pointer-events-none absolute inset-0 z-0"
+            />
 
-            <div className="flex flex-1 flex-col justify-center">
+            <div className="relative z-10 flex flex-1 flex-col justify-center">
                 <p className="fade-up mb-6 text-sm uppercase tracking-[0.25em] text-muted">
                     Engenheiro de Software
                 </p>
@@ -47,8 +84,14 @@ export default function Hero() {
                 </p>
             </div>
 
-            <div className="fade-up flex justify-end py-6 text-xs uppercase tracking-widest text-muted">
-                Role para baixo ↓
+            <div className="fade-up relative z-10 flex items-center justify-between gap-4 py-6 text-xs uppercase tracking-widest text-muted">
+                <PainelIdentidade
+                    cor={cor}
+                    brilho={brilho}
+                    onCor={setCor}
+                    onBrilho={setBrilho}
+                />
+                <span>Role para baixo ↓</span>
             </div>
         </section>
     );
