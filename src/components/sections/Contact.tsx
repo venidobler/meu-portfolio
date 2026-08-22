@@ -15,35 +15,9 @@ export default function Contact() {
                     Vamos conversar<span className="text-accent">.</span>
                 </h2>
 
+                {/* GitHub e LinkedIn vivem no rodapé — não se repetem aqui. */}
                 <div className="mt-16">
                     <ContactForm />
-                </div>
-
-                {/* O endereço direto fica à vista: é a saída para quem usa webmail
-                    e não tem cliente de e-mail configurado para o mailto: abrir. */}
-                <div className="mt-16 flex flex-wrap gap-x-8 gap-y-2 text-sm uppercase tracking-widest text-muted">
-                    <a
-                        href="https://github.com/venidobler"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="transition-colors hover:text-fg"
-                    >
-                        GitHub
-                    </a>
-                    <a
-                        href="https://www.linkedin.com/in/venicius-dobler/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="transition-colors hover:text-fg"
-                    >
-                        LinkedIn
-                    </a>
-                    <a
-                        href="mailto:doblerveni@gmail.com"
-                        className="normal-case tracking-normal transition-colors hover:text-fg"
-                    >
-                        doblerveni@gmail.com
-                    </a>
                 </div>
             </Reveal>
         </section>
